@@ -20,9 +20,11 @@ In a terminal, check the version of Python you have: `python -V`. If you have Py
 3. Explore the provided code, and start making a plan to implement the required features in three areas: responsive design, accessibility and offline use.
 4. Write code to implement the updates to get this site on its way to being a mobile-ready website.
 
+The list and detail pages read the included `data/restaurants.json` and do not require a separate API server. The map is optional and disabled by default; the list, filters and details do not depend on Leaflet or Mapbox.
+
 ## Leaflet.js and Mapbox:
 
-This repository uses [leafletjs](https://leafletjs.com/) with [Mapbox](https://www.mapbox.com/). You need to replace `<your MAPBOX API KEY HERE>` with a token from [Mapbox](https://www.mapbox.com/). Mapbox is free to use, and does not require any payment information. 
+For a local map experiment, set `window.RESTAURANT_MAPBOX_TOKEN` to your own authorized browser token before the page scripts initialize. The original tile integration is separate from the standalone demo; do not commit a token.
 
 ### Note about ES6
 

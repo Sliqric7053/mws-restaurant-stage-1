@@ -6,7 +6,12 @@ var markers = [];
  * Fetch neighborhoods and cuisines as soon as the page is loaded.
  */
 document.addEventListener("DOMContentLoaded", event => {
-  initMap(); // added
+  if (typeof L !== "undefined" && window.RESTAURANT_MAPBOX_TOKEN) {
+    initMap();
+  } else {
+    document.getElementById("map").hidden = true;
+    updateRestaurants();
+  }
   fetchNeighborhoods();
   fetchCuisines();
 });
@@ -81,7 +86,7 @@ initMap = () => {
     "https://api.tiles.mapbox.com/v4/{id}/{z}/{x}/{y}.jpg70?access_token={mapboxToken}",
     {
       mapboxToken:
-        "pk.eyJ1IjoicmljaGFyZHNpdCIsImEiOiJjams2cTdieDAxYnJ6M2txZ2U3MmMxMzkyIn0.pFf2q0Hk62I1cszCfoGiLA",
+        window.RESTAURANT_MAPBOX_TOKEN,
       maxZoom: 18,
       // attribution:
       //   'Map data &copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> contributors, ' +
@@ -198,6 +203,7 @@ createRestaurantHTML = restaurant => {
  * Add markers for current restaurants to the map.
  */
 addMarkersToMap = (restaurants = self.restaurants) => {
+  if (!self.newMap) return;
   restaurants.forEach(restaurant => {
     // Add marker to the map
     const marker = DBHelper.mapMarkerForRestaurant(restaurant, self.newMap);

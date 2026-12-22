@@ -7,9 +7,7 @@ class DBHelper {
    * Change this to restaurants.json file location on your server.
    */
   static get DATABASE_URL() {
-    // const port = 8887; // Change this to your server port
-    // return `http://localhost:${port}/data/restaurants.json`;
-    return 'http://localhost:1337/restaurants';
+    return "./data/restaurants.json";
   }
 
   /**
@@ -20,49 +18,24 @@ class DBHelper {
     xhr.open("GET", DBHelper.DATABASE_URL);
     xhr.onload = () => {
       if (xhr.status === 200) {
-        // Got a success response from server!
-        const json = JSON.parse(xhr.responseText);
-        const restaurants = json;
+        let restaurants;
+        try {
+          ({ restaurants } = JSON.parse(xhr.responseText));
+          if (!Array.isArray(restaurants)) throw new Error("Missing restaurants list");
+        } catch (error) {
+          callback("Invalid restaurant data", null);
+          return;
+        }
         callback(null, restaurants);
-        this.storeDB(restaurants);
       } else {
         // Oops!. Got an error from server.
         const error = `Request failed. Returned status of ${xhr.status}`;
         callback(error, null);
       }
     };
+    xhr.onerror = () => callback("Restaurant data could not be loaded", null);
     xhr.send();
   }
-
-  // Store response in the indexedDB
-static storeDB(data) {
-  let indexedDB =
-    self.indexedDB ||
-    self.mozIndexedDB ||
-    self.webkitIndexedDB ||
-    self.msIndexedDB;
-
-  let open = indexedDB.open("restaurants-db", 1);
-
-  open.onupgradeneeded = () => {
-    let db = open.result;
-    db.createObjectStore("restaurantsStore", { autoIncrement: true });
-  };
-
-  open.onsuccess = () => {
-    let db = open.result;
-    let tx = db.transaction("restaurantsStore", "readwrite");
-    let store = tx.objectStore("restaurantsStore");
-
-    if (data != null && data != undefined) {
-      store.put(data);
-    }
-
-    tx.oncomplete = () => {
-      db.close();
-    };
-  };
-}
 
   /**
    * Fetch a restaurant by its ID.

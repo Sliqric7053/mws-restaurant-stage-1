@@ -1,4 +1,4 @@
-const APP_CACHE = "restaurant-review-v4";
+const APP_CACHE = "restaurant-review-v5";
 
 // Cached files
 const urlsToCache = [
@@ -16,6 +16,9 @@ const urlsToCache = [
   "./img/9.jpg",
   "./img/10.jpg",
   "./js/main.js",
+  "./js/dbhelper.js",
+  "./js/restaurant_info.js",
+  "./data/restaurants.json",
 ];
 
 // Install essential URLs.
@@ -31,7 +34,7 @@ self.addEventListener("activate", event => {
     caches.keys().then(cacheNames => {
       return Promise.all(
         cacheNames
-          .filter(cacheName => cacheName !== APP_CACHE)
+          .filter(cacheName => cacheName.startsWith("restaurant-review-") && cacheName !== APP_CACHE)
           .map(cacheName => caches.delete(cacheName))
       );
     })
