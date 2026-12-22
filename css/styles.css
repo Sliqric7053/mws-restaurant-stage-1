@@ -387,3 +387,15 @@ nav h1 a {
   color: #666;
   padding: 3px 5px;
 }
+
+/* Use the available width when the optional detail map is disabled. */
+.inside.without-map #map-container {
+  display: none;
+}
+.inside.without-map #breadcrumb,
+.inside.without-map #restaurant-container,
+.inside.without-map #reviews-container,
+.inside.without-map #footer {
+  box-sizing: border-box;
+  width: 100%;
+}

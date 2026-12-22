@@ -12,16 +12,18 @@ document.addEventListener("DOMContentLoaded", event => {
  * Initialize leaflet map
  */
 initMap = () => {
+  const mapEnabled = typeof L !== "undefined" && Boolean(window.RESTAURANT_MAPBOX_TOKEN);
+  if (!mapEnabled) {
+    document.getElementById("map-container").hidden = true;
+    document.body.classList.add("without-map");
+  }
   fetchRestaurantFromURL((error, restaurant) => {
     if (error) {
       // Got an error!
       console.error("fetchRestaurantFromURL error: ", error);
     } else {
       fillBreadcrumb();
-      if (typeof L === "undefined" || !window.RESTAURANT_MAPBOX_TOKEN) {
-        document.getElementById("map").hidden = true;
-        return;
-      }
+      if (!mapEnabled) return;
       self.newMap = L.map("map", {
         center: [restaurant.latlng.lat, restaurant.latlng.lng],
         zoom: 16,
