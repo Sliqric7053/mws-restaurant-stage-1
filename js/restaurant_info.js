@@ -17,6 +17,11 @@ initMap = () => {
       // Got an error!
       console.error("fetchRestaurantFromURL error: ", error);
     } else {
+      fillBreadcrumb();
+      if (typeof L === "undefined" || !window.RESTAURANT_MAPBOX_TOKEN) {
+        document.getElementById("map").hidden = true;
+        return;
+      }
       self.newMap = L.map("map", {
         center: [restaurant.latlng.lat, restaurant.latlng.lng],
         zoom: 16,
@@ -26,7 +31,7 @@ initMap = () => {
         "https://api.tiles.mapbox.com/v4/{id}/{z}/{x}/{y}.jpg70?access_token={mapboxToken}",
         {
           mapboxToken:
-            "pk.eyJ1IjoicmljaGFyZHNpdCIsImEiOiJjams2cTdieDAxYnJ6M2txZ2U3MmMxMzkyIn0.pFf2q0Hk62I1cszCfoGiLA",
+            window.RESTAURANT_MAPBOX_TOKEN,
           maxZoom: 18,
           // attribution:
           //   'Map data &copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> contributors, ' +
@@ -35,7 +40,6 @@ initMap = () => {
           id: "mapbox.streets"
         }
       ).addTo(newMap);
-      fillBreadcrumb();
       DBHelper.mapMarkerForRestaurant(self.restaurant, self.newMap);
     }
   });
